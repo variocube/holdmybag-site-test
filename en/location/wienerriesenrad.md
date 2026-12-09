@@ -36,7 +36,7 @@ Package prices (total):
 
 | Duration | S | M | L | XL |
 | --- | --- | --- | --- | --- |
-| 2 hrs | 3,00 € | 3,50 € | 4,00 € | 6,00 € |
+| 2 hrs | €3.00 | €3.50 | €4.00 | €6.00 |
 
 Package price: covers the entire booking period.
 

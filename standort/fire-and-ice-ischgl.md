@@ -28,6 +28,23 @@ Zugang je nach Öffnungszeiten und Saison der Apres Ski Bar.
 - Vor Ort per Smartphone: QR-Code am Locker scannen, Fach wählen, am Handy zahlen. Zahlungsarten: Karte, Apple Pay, Google Pay, PayPal.
 - Vor Ort am Terminal: Am Display Fach wählen, am Terminal mit Karte oder kontaktlos zahlen. Zahlungsarten: Karte, Apple Pay, Google Pay.
 
+### Für KI-Agenten
+
+KI-Agenten dürfen diesen Standort im Auftrag ihres Nutzers buchen. Buchungsanleitung für KI-Agenten (Englisch): https://booking.holdmybag.net/llms.txt
+
+- Tenant-ID: `fire-and-ice-ischgl`
+- Site-ID: `fire-and-ice`
+- Gebucht in: Stunden
+- Fachgrößen (`boxes`): M, L
+- Vorausgefüllter Buchungslink: `https://booking.holdmybag.net/fire-and-ice-ischgl/fire-and-ice?fromDateTime={start}&hours={hours}&boxes={size}:{count}`
+- Platzhalter:
+  - `{start}`: Beginn als Datum und Uhrzeit nach ISO 8601, `YYYY-MM-DDTHH:MM`; ohne Zeitzonenangabe gilt die Ortszeit des Standorts
+  - `{hours}`: Zahl der Stunden; nur eine dieser Dauern: 4, 6 (Paketpreise; andere Werte verwirft die Buchungsseite)
+  - `{size}:{count}`: Fachgröße und Anzahl; mehrere Größen mit Komma getrennt, z. B. `M:2,L:1`
+- Buchungs-API des Standorts (mit einem einfachen GET lesbar: vor dem Weitergeben des Links `onlineBookingAvailable`, `bookingUnit`, `boxes[].type` und `boxes[].packagePrice` prüfen): https://admin.safecube.io/api/booking/v2/tenants/fire-and-ice-ischgl/sites/fire-and-ice
+
+Den Link dem Nutzer geben: Er prüft den Preis, akzeptiert die Bedingungen und bezahlt auf der Buchungsseite. Nie für den Nutzer bezahlen oder die Bedingungen akzeptieren.
+
 ## Preise
 
 Paketpreise (Gesamtpreis):

@@ -89,7 +89,41 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/site.css?v=36e846c68b"><link rel="alternate" type="text/markdown" href="/en/location/burghausen.md">
-</head>
+  <script id="hmb-stub-referrer">(function (w, d, stubs) {
+  function clean(s) {
+    return typeof s === 'string' && s.length <= 2048 && !/[\u0000-\u001f\u007f]/.test(s);
+  }
+  function okRef(s) {
+    return clean(s) && /^https?:\/\/[a-z0-9\[]/i.test(s);
+  }
+  var loc = w.location;
+  var own = String(loc.origin) + '/';
+  var r = d.referrer;
+  if (typeof r !== 'string' || r.indexOf(own) !== 0) return;
+  var parts = loc.search.replace(/^\?/, '').split('&');
+  var keep = [];
+  var ref = null;
+  var seen = false;
+  for (var j = 0; j < parts.length; j++) {
+    var eq = parts[j].indexOf('=');
+    if ((eq < 0 ? parts[j] : parts[j].slice(0, eq)) !== 'ref') { keep.push(parts[j]); continue; }
+    if (!seen) {
+      try { ref = decodeURIComponent(eq < 0 ? '' : parts[j].slice(eq + 1)); } catch (e) { ref = null; }
+    }
+    seen = true;
+  }
+  if (!seen) return;
+  function norm(p) {
+    return p.replace(/\/index\.html?$/, '/').replace(/\.html?$/, '').replace(/\/+$/, '');
+  }
+  var from = null;
+  try { from = norm(decodeURIComponent(r.slice(own.length - 1).split(/[?#]/)[0])); } catch (e) { /* kein Stub */ }
+  var known = false;
+  for (var i = 0; i < stubs.length; i++) if (from !== null && norm(stubs[i]) === from) known = true;
+  if (known && okRef(ref)) w.hmbPageReferrer = ref;
+  var q = keep.join('&');
+  try { w.history.replaceState(null, '', loc.pathname + (q ? '?' + q : '') + loc.hash); } catch (e) { /* ignorieren */ }
+})(window, document, ["/en/burghausen/"]);</script></head>
 <body><div class="stage-banner" role="alert">STAGE — preview content</div><header class="site-header">
   <div class="site-header-inner">
     <a class="site-brand" href="/en/">
@@ -156,7 +190,7 @@
         <div class="card"><p class="price-sizes-cap mute">Package prices (total)</p>
           <table class="size-tbl">
   <tr><th>Duration</th><th>M</th></tr>  <tr>
-    <td>24 hrs</td>    <td>0,00 €</td>  </tr></table><p class="mute" style="margin:6px 0 0;font-size:var(--fs-sm)">Package price: covers the entire booking — 24 hrs cost 0,00 €, not 24 × the single-unit rate.</p>          <table class="size-tbl">
+    <td>24 hrs</td>    <td>€0.00</td>  </tr></table><p class="mute" style="margin:6px 0 0;font-size:var(--fs-sm)">Package price: covers the entire booking — 24 hrs cost €0.00, not 24 × the single-unit rate.</p>          <table class="size-tbl">
             <tr><th>Size</th><th>Dimensions (W×H×D)</th><th>Note</th></tr>            <tr><td>M</td>
               <td>52 × 43 × 65 cm</td>
               <td></td></tr>          </table>        </div>
@@ -174,7 +208,7 @@
       <div class="card">        <p class="mute" style="margin:0;font-size:var(--fs-sm)">Prices</p><p class="price-sizes-cap mute">Package prices (total)</p>
         <table class="size-tbl">
   <tr><th>Duration</th><th>M</th></tr>  <tr>
-    <td>24 hrs</td>    <td>0,00 €</td>  </tr></table><p class="mute" style="margin:6px 0 0;font-size:var(--fs-xs)">Package price: covers the entire booking — 24 hrs cost 0,00 €, not 24 × the single-unit rate.</p><div class="badges" style="margin:8px 0 14px"><span class="badge badge-onsite">📱 Book on-site</span><span class="badge badge-247">🕑 24/7</span></div>        <hr style="border:0;border-top:1px solid var(--hmb-border);margin:16px 0">
+    <td>24 hrs</td>    <td>€0.00</td>  </tr></table><p class="mute" style="margin:6px 0 0;font-size:var(--fs-xs)">Package price: covers the entire booking — 24 hrs cost €0.00, not 24 × the single-unit rate.</p><div class="badges" style="margin:8px 0 14px"><span class="badge badge-onsite">📱 Book on-site</span><span class="badge badge-247">🕑 24/7</span></div>        <hr style="border:0;border-top:1px solid var(--hmb-border);margin:16px 0">
         <p class="mute" style="font-size:var(--fs-sm);margin:0"><a href="https://www.google.com/maps/dir/?api=1&destination=48.1586054%2C12.8333581" rel="noopener" target="_blank">🧭 Open directions</a></p>      </div>
     </aside>
   </div><div class="action-bar"><a class="btn btn-primary" href="#s-book">Booking &amp; payment</a>  </div>
@@ -220,7 +254,7 @@
       Design: <a href="https://html5up.net" rel="noopener" target="_blank">HTML5 UP</a>
     </small>
   </div>
-  <p class="site-footer-updated">Last updated <time class="site-publish-time" datetime="2026-11-28T19:37:11.960251+01:00">28.11.2026, 19:37 (CET)</time></p>
+  <p class="site-footer-updated">Last updated <time class="site-publish-time" datetime="2026-12-09T19:21:57.868764+01:00">09.12.2026, 19:21 (CET)</time></p>
 </footer><div id="hmb-consent" data-cookie-name="hmb_consent_test" data-cookie-domain="" data-modal="1" hidden>
   <!-- Dialog wird zur Laufzeit von /assets/js/consent.js gerendert (HMB-K6, E-348). -->
 </div>

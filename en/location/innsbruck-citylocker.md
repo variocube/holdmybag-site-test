@@ -28,11 +28,11 @@ Open 24/7.
 
 | Size | Price |
 | --- | --- |
-| XS | 3 €/day |
-| S | 6 €/day |
-| M | 8 €/day |
-| L | 12 €/day |
-| SKI | 18 €/day |
+| XS | €3 / day |
+| S | €6 / day |
+| M | €8 / day |
+| L | €12 / day |
+| SKI | €18 / day |
 
 ## Locker sizes
 

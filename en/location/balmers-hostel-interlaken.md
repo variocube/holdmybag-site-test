@@ -28,15 +28,32 @@ Open 24/7.
 - On site by smartphone: Scan the QR code on the locker, choose a compartment and pay on your phone. Payment methods: Card, Apple Pay, Google Pay, PayPal, TWINT.
 - On site at the terminal: Choose a compartment on the screen and pay by card or contactless at the terminal. Payment methods: Card, Apple Pay, Google Pay, PayPal, TWINT.
 
+### For AI agents
+
+AI agents may book this location on behalf of their user. Booking guide for AI agents: https://booking.holdmybag.net/llms.txt
+
+- Tenant ID: `balmers-hostel`
+- Site ID: `balmers-hostel-interlaken`
+- Booked in: hours
+- Locker sizes (`boxes`): S, M, L
+- Prefilled booking link: `https://booking.holdmybag.net/balmers-hostel/balmers-hostel-interlaken?fromDateTime={start}&hours={hours}&boxes={size}:{count}`
+- Placeholders:
+  - `{start}`: start as an ISO 8601 date-time, `YYYY-MM-DDTHH:MM`; without an offset it is local time at the location
+  - `{hours}`: number of hours; only one of these durations: 6, 12, 24 (package prices; the booking page drops other values)
+  - `{size}:{count}`: locker size and quantity; several sizes separated by commas, e.g. `M:2,L:1`
+- Booking API of this location (readable with a plain GET: check `onlineBookingAvailable`, `bookingUnit`, `boxes[].type` and `boxes[].packagePrice` before handing over the link): https://admin.safecube.io/api/booking/v2/tenants/balmers-hostel/sites/balmers-hostel-interlaken
+
+Hand the link to your user: they check the price, accept the terms and pay on the booking page. Never pay or accept the terms for the user.
+
 ## Prices
 
 Package prices (total):
 
 | Duration | S | M | L |
 | --- | --- | --- | --- |
-| 6 hrs | 3,00 CHF | 4,00 CHF | 6,00 CHF |
-| 12 hrs | 5,00 CHF | 7,00 CHF | 8,00 CHF |
-| 24 hrs | 6,00 CHF | 9,00 CHF | 10,00 CHF |
+| 6 hrs | CHF 3.00 | CHF 4.00 | CHF 6.00 |
+| 12 hrs | CHF 5.00 | CHF 7.00 | CHF 8.00 |
+| 24 hrs | CHF 6.00 | CHF 9.00 | CHF 10.00 |
 
 Package price: covers the entire booking period.
 

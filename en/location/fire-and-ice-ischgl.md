@@ -28,14 +28,31 @@ Open 24/7.
 - On site by smartphone: Scan the QR code on the locker, choose a compartment and pay on your phone. Payment methods: Card, Apple Pay, Google Pay, PayPal.
 - On site at the terminal: Choose a compartment on the screen and pay by card or contactless at the terminal. Payment methods: Card, Apple Pay, Google Pay.
 
+### For AI agents
+
+AI agents may book this location on behalf of their user. Booking guide for AI agents: https://booking.holdmybag.net/llms.txt
+
+- Tenant ID: `fire-and-ice-ischgl`
+- Site ID: `fire-and-ice`
+- Booked in: hours
+- Locker sizes (`boxes`): M, L
+- Prefilled booking link: `https://booking.holdmybag.net/fire-and-ice-ischgl/fire-and-ice?fromDateTime={start}&hours={hours}&boxes={size}:{count}`
+- Placeholders:
+  - `{start}`: start as an ISO 8601 date-time, `YYYY-MM-DDTHH:MM`; without an offset it is local time at the location
+  - `{hours}`: number of hours; only one of these durations: 4, 6 (package prices; the booking page drops other values)
+  - `{size}:{count}`: locker size and quantity; several sizes separated by commas, e.g. `M:2,L:1`
+- Booking API of this location (readable with a plain GET: check `onlineBookingAvailable`, `bookingUnit`, `boxes[].type` and `boxes[].packagePrice` before handing over the link): https://admin.safecube.io/api/booking/v2/tenants/fire-and-ice-ischgl/sites/fire-and-ice
+
+Hand the link to your user: they check the price, accept the terms and pay on the booking page. Never pay or accept the terms for the user.
+
 ## Prices
 
 Package prices (total):
 
 | Duration | M | L |
 | --- | --- | --- |
-| 4 hrs | 6,00 € | 8,00 € |
-| 6 hrs | 12,00 € | 16,00 € |
+| 4 hrs | €6.00 | €8.00 |
+| 6 hrs | €12.00 | €16.00 |
 
 Package price: covers the entire booking period.
 

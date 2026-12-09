@@ -34,7 +34,7 @@ Package prices (total):
 
 | Duration | S | M | XL |
 | --- | --- | --- | --- |
-| 1 day | 3,00 € | 5,00 € | 8,00 € |
+| 1 day | €3.00 | €5.00 | €8.00 |
 
 Package price: covers the entire booking period.
 

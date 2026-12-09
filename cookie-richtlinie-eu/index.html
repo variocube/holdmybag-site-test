@@ -4,5 +4,28 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://holdmybag.net/cookie-richtlinie/">
 <meta http-equiv="refresh" content="0; url=/cookie-richtlinie/">
-<script>location.replace("/cookie-richtlinie/" + location.search + location.hash)</script>
+<script id="hmb-redirect">(function (w, d, to) {
+  function clean(s) {
+    return typeof s === 'string' && s.length <= 2048 && !/[\u0000-\u001f\u007f]/.test(s);
+  }
+  function okRef(s) {
+    return clean(s) && /^https?:\/\/[a-z0-9\[]/i.test(s);
+  }
+  var loc = w.location;
+  var own = String(loc.origin).toLowerCase();
+  var q = loc.search.replace(/^\?/, '');
+  var parts = q ? q.split('&') : [];
+  var keep = [];
+  for (var i = 0; i < parts.length; i++) {
+    var eq = parts[i].indexOf('=');
+    if ((eq < 0 ? parts[i] : parts[i].slice(0, eq)) !== 'ref') keep.push(parts[i]);
+  }
+  var r = d.referrer;
+  if (okRef(r)) {
+    var lr = r.toLowerCase();
+    if (lr !== own && lr.indexOf(own + '/') !== 0) keep.push('ref=' + encodeURIComponent(r));
+  }
+  q = keep.join('&');
+  loc.replace(to + (q ? '?' + q : '') + loc.hash);
+})(window, document, "/cookie-richtlinie/");</script>
 <p>Weiterleitung zu <a href="/cookie-richtlinie/">/cookie-richtlinie/</a> …</p>

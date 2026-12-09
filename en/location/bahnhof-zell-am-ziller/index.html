@@ -113,12 +113,15 @@
     "@type": "ReserveAction",
     "target": {
       "@type": "EntryPoint",
-      "urlTemplate": "https://booking.holdmybag.net/zillertaler-verkehrsbetriebe-ag/bahnhof-zell-am-ziller",
+      "urlTemplate": "https://booking.holdmybag.net/zillertaler-verkehrsbetriebe-ag/bahnhof-zell-am-ziller?from={from}&until={until}&boxes={boxes}",
       "actionPlatform": [
         "https://schema.org/DesktopWebPlatform",
         "https://schema.org/MobileWebPlatform"
       ]
-    }
+    },
+    "from-input": "required name=from",
+    "until-input": "required name=until",
+    "boxes-input": "required name=boxes"
   }
 }
 </script>
@@ -126,7 +129,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/site.css?v=36e846c68b"><link rel="alternate" type="text/markdown" href="/en/location/bahnhof-zell-am-ziller.md">
-</head>
+  <!--hmb:stub-referrer--></head>
 <body><div class="stage-banner" role="alert">STAGE — preview content</div><header class="site-header">
   <div class="site-header-inner">
     <a class="site-brand" href="/en/">
@@ -190,7 +193,7 @@
         <div class="card">          <p><span class="hours-24">✓ 24/7 access</span></p>        </div>
       </section>      <section id="s-price">
         <h2><span class="ic">💶</span> Prices</h2>
-        <div class="card"><p class="price-text-lines" style="margin:0;font-size:var(--fs-sm);line-height:1.55">M: 2 €/Tag<br>L: 8 €/Tag</p>          <table class="size-tbl">
+        <div class="card"><p class="price-text-lines" style="margin:0;font-size:var(--fs-sm);line-height:1.55">M: €2 / day<br>L: €8 / day</p>          <table class="size-tbl">
             <tr><th>Size</th><th>Dimensions (W×H×D)</th><th>Note</th></tr>            <tr><td>M</td>
               <td></td>
               <td></td></tr>            <tr><td>L</td>
@@ -216,10 +219,10 @@
       <div class="card">        <p class="mute" style="margin:0;font-size:var(--fs-sm)">Prices</p>        <p class="price-sizes-cap mute">Prices by size</p>
         <ul class="price-sizes">          <li class="price-size">
             <span class="ps-label">M</span>
-            <span class="ps-dim"><b class="ps-price">2 €/Tag</b></span>
+            <span class="ps-dim"><b class="ps-price">€2 / day</b></span>
           </li>          <li class="price-size">
             <span class="ps-label">L</span>
-            <span class="ps-dim"><b class="ps-price">8 €/Tag</b></span>
+            <span class="ps-dim"><b class="ps-price">€8 / day</b></span>
           </li>        </ul><div class="badges" style="margin:8px 0 14px"><span class="badge badge-online">🔒 Book online</span><span class="badge badge-onsite">📱 Book on-site</span><span class="badge badge-247">🕑 24/7</span></div>        <a class="btn btn-primary btn-block" href="https://booking.holdmybag.net/zillertaler-verkehrsbetriebe-ag/bahnhof-zell-am-ziller" rel="noopener" target="_blank" style="margin-bottom:8px">Book now</a>        <hr style="border:0;border-top:1px solid var(--hmb-border);margin:16px 0">
         <p class="mute" style="font-size:var(--fs-sm);margin:0"><a href="https://www.google.com/maps/dir/?api=1&destination=47.2315935%2C11.881363" rel="noopener" target="_blank">🧭 Open directions</a></p>      </div>
     </aside>
@@ -266,7 +269,7 @@
       Design: <a href="https://html5up.net" rel="noopener" target="_blank">HTML5 UP</a>
     </small>
   </div>
-  <p class="site-footer-updated">Last updated <time class="site-publish-time" datetime="2026-11-28T19:37:11.960251+01:00">28.11.2026, 19:37 (CET)</time></p>
+  <p class="site-footer-updated">Last updated <time class="site-publish-time" datetime="2026-12-09T19:21:57.868764+01:00">09.12.2026, 19:21 (CET)</time></p>
 </footer><div id="hmb-consent" data-cookie-name="hmb_consent_test" data-cookie-domain="" data-modal="1" hidden>
   <!-- Dialog wird zur Laufzeit von /assets/js/consent.js gerendert (HMB-K6, E-348). -->
 </div>

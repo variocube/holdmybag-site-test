@@ -4,6 +4,17 @@
 
 Holdmybag is a network of luggage lockers for travellers, commuters and shoppers. Each location has its own page with address, map coordinates, opening hours, prices per locker size, booking options and amenities. Every page also exists as Markdown (see the links below). Prices and opening hours differ per location; only the data on the location pages is authoritative.
 
+## Booking through an AI agent
+
+AI agents may book a locker on behalf of their user. Pick the path that matches what you can do:
+
+- Agents that call APIs: follow the [booking guide for AI agents](https://booking.holdmybag.net/llms.txt) (booking API, rules of a location, payment link).
+- Agents operating a browser: open the location's prefilled booking link and let the user finish the booking there.
+- Assistants that can only read pages: build the prefilled booking link from the location's template and hand it to the user. Fill in the start (`{start}`: ISO 8601 date-time `YYYY-MM-DDTHH:MM`, local time at the location) and `{hours}` for locations booked in hours, or `{first_day}` and `{last_day}` (`YYYY-MM-DD`, last day inclusive) for locations booked in days, and the lockers as `{size}:{count}` (several sizes separated by commas, e.g. `M:2,L:1`). If you can read the location's API link (a plain GET; it is printed in the location's entry and on its Markdown page), check `onlineBookingAvailable`, `bookingUnit`, `boxes[].type` and `boxes[].packagePrice` there first, and don't hand over a link when `onlineBookingAvailable` is false.
+- Package prices: if a location lists package durations, use one of them (the hours, or the number of days from `{first_day}` to `{last_day}` inclusive). The booking page drops any other duration silently and opens without one.
+- The user checks the price, accepts the terms and pays on the booking page. Never pay or accept the terms for the user.
+- Each location's entry below and its Markdown page list what you need: tenant and site ID, whether it is booked in hours or days, the locker sizes, the package durations (where there are package prices), the prefilled-link template and the location's API link. Locations without these details have no prefilled link.
+
 ## Operator
 
 - Holdmybag GmbH operates Holdmybag and is the contractual partner of every customer (bookings, payments, terms and conditions).
@@ -20,18 +31,18 @@ Holdmybag is a network of luggage lockers for travellers, commuters and shoppers
 
 ## Locations
 
-- [Fire and Ice Ischgl](https://test.holdmybag.net/en/location/fire-and-ice-ischgl/): Ischgl; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/fire-and-ice-ischgl/), [EN](https://test.holdmybag.net/en/location/fire-and-ice-ischgl/). Markdown: [DE](https://test.holdmybag.net/standort/fire-and-ice-ischgl.md), [EN](https://test.holdmybag.net/en/location/fire-and-ice-ischgl.md).
-- [Radisson Blu Hotel & Conference Centre, Salzburg](https://test.holdmybag.net/en/location/wyndham-grand-salzburg-conference-centre-hotel/): Salzburg; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/wyndham-grand-salzburg-conference-centre-hotel/), [EN](https://test.holdmybag.net/en/location/wyndham-grand-salzburg-conference-centre-hotel/). Markdown: [DE](https://test.holdmybag.net/standort/wyndham-grand-salzburg-conference-centre-hotel.md), [EN](https://test.holdmybag.net/en/location/wyndham-grand-salzburg-conference-centre-hotel.md).
+- [Fire and Ice Ischgl](https://test.holdmybag.net/en/location/fire-and-ice-ischgl/): Ischgl; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/fire-and-ice-ischgl/), [EN](https://test.holdmybag.net/en/location/fire-and-ice-ischgl/). Markdown: [DE](https://test.holdmybag.net/standort/fire-and-ice-ischgl.md), [EN](https://test.holdmybag.net/en/location/fire-and-ice-ischgl.md). Agents: prefilled link `https://booking.holdmybag.net/fire-and-ice-ischgl/fire-and-ice?fromDateTime={start}&hours={hours}&boxes={size}:{count}`; sizes M, L; booked in hours; package durations 4, 6 hours only; API `https://admin.safecube.io/api/booking/v2/tenants/fire-and-ice-ischgl/sites/fire-and-ice`.
+- [Radisson Blu Hotel & Conference Centre, Salzburg](https://test.holdmybag.net/en/location/wyndham-grand-salzburg-conference-centre-hotel/): Salzburg; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/wyndham-grand-salzburg-conference-centre-hotel/), [EN](https://test.holdmybag.net/en/location/wyndham-grand-salzburg-conference-centre-hotel/). Markdown: [DE](https://test.holdmybag.net/standort/wyndham-grand-salzburg-conference-centre-hotel.md), [EN](https://test.holdmybag.net/en/location/wyndham-grand-salzburg-conference-centre-hotel.md). Agents: prefilled link `https://booking.holdmybag.net/wyndham-salzburg/wyndham-hotel-salzburg?fromDateTime={start}&hours={hours}&boxes={size}:{count}`; sizes S, M, L; booked in hours; package durations 1, 6, 12, 24 hours only; API `https://admin.safecube.io/api/booking/v2/tenants/wyndham-salzburg/sites/wyndham-hotel-salzburg`.
 - [Innsbruck Citylocker.store – Altstadt Innsbruck](https://test.holdmybag.net/en/location/innsbruck-citylocker/): Innsbruck, AT; open 24/7; booking: online, QR code. Page: [DE](https://test.holdmybag.net/standort/innsbruck-citylocker/), [EN](https://test.holdmybag.net/en/location/innsbruck-citylocker/). Markdown: [DE](https://test.holdmybag.net/standort/innsbruck-citylocker.md), [EN](https://test.holdmybag.net/en/location/innsbruck-citylocker.md).
-- [HeyMi Apartments Mondscheingasse](https://test.holdmybag.net/en/location/booking-threefriends/): Wien, AT; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/booking-threefriends/), [EN](https://test.holdmybag.net/en/location/booking-threefriends/). Markdown: [DE](https://test.holdmybag.net/standort/booking-threefriends.md), [EN](https://test.holdmybag.net/en/location/booking-threefriends.md).
-- [HeyMi Apartments Zieglergasse](https://test.holdmybag.net/en/location/heymi-apartments-zieglergasse/): Wien, AT; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/heymi-apartments-zieglergasse/), [EN](https://test.holdmybag.net/en/location/heymi-apartments-zieglergasse/). Markdown: [DE](https://test.holdmybag.net/standort/heymi-apartments-zieglergasse.md), [EN](https://test.holdmybag.net/en/location/heymi-apartments-zieglergasse.md).
-- [Wien City Stay Vienna Stephansplatz](https://test.holdmybag.net/en/location/citystay-vienna/): Wien, AT; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/citystay-vienna/), [EN](https://test.holdmybag.net/en/location/citystay-vienna/). Markdown: [DE](https://test.holdmybag.net/standort/citystay-vienna.md), [EN](https://test.holdmybag.net/en/location/citystay-vienna.md).
+- [HeyMi Apartments Mondscheingasse](https://test.holdmybag.net/en/location/booking-threefriends/): Wien, AT; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/booking-threefriends/), [EN](https://test.holdmybag.net/en/location/booking-threefriends/). Markdown: [DE](https://test.holdmybag.net/standort/booking-threefriends.md), [EN](https://test.holdmybag.net/en/location/booking-threefriends.md). Agents: prefilled link `https://booking.holdmybag.net/three-friends/heymi-apartments?fromDateTime={start}&hours={hours}&boxes={size}:{count}`; sizes S, M, L, XL, XXL; booked in hours; package durations 3, 6, 12 hours only; API `https://admin.safecube.io/api/booking/v2/tenants/three-friends/sites/heymi-apartments`.
+- [HeyMi Apartments Zieglergasse](https://test.holdmybag.net/en/location/heymi-apartments-zieglergasse/): Wien, AT; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/heymi-apartments-zieglergasse/), [EN](https://test.holdmybag.net/en/location/heymi-apartments-zieglergasse/). Markdown: [DE](https://test.holdmybag.net/standort/heymi-apartments-zieglergasse.md), [EN](https://test.holdmybag.net/en/location/heymi-apartments-zieglergasse.md). Agents: prefilled link `https://booking.holdmybag.net/three-friends/heymi-apartments-zieglergasse?fromDateTime={start}&hours={hours}&boxes={size}:{count}`; sizes S, M, L; booked in hours; package durations 3, 6, 12 hours only; API `https://admin.safecube.io/api/booking/v2/tenants/three-friends/sites/heymi-apartments-zieglergasse`.
+- [Wien City Stay Vienna Stephansplatz](https://test.holdmybag.net/en/location/citystay-vienna/): Wien, AT; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/citystay-vienna/), [EN](https://test.holdmybag.net/en/location/citystay-vienna/). Markdown: [DE](https://test.holdmybag.net/standort/citystay-vienna.md), [EN](https://test.holdmybag.net/en/location/citystay-vienna.md). Agents: prefilled link `https://booking.holdmybag.net/elenas-apartments/city-stay-vienna-stephansplatz?from={first_day}&until={last_day}&boxes={size}:{count}`; sizes XS, S, M, L; booked in days; API `https://admin.safecube.io/api/booking/v2/tenants/elenas-apartments/sites/city-stay-vienna-stephansplatz`.
 - [Wiener Riesenrad - Gepäckschließfächer Holdmybag](https://test.holdmybag.net/en/location/wienerriesenrad/): Wien, AT; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/wienerriesenrad/), [EN](https://test.holdmybag.net/en/location/wienerriesenrad/). Markdown: [DE](https://test.holdmybag.net/standort/wienerriesenrad.md), [EN](https://test.holdmybag.net/en/location/wienerriesenrad.md).
-- [Bahnhof Zell am Ziller 2](https://test.holdmybag.net/en/location/bahnhof-zell-am-ziller/): Zell am Ziller, AT; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/bahnhof-zell-am-ziller/), [EN](https://test.holdmybag.net/en/location/bahnhof-zell-am-ziller/). Markdown: [DE](https://test.holdmybag.net/standort/bahnhof-zell-am-ziller.md), [EN](https://test.holdmybag.net/en/location/bahnhof-zell-am-ziller.md).
-- [Balmers Hostel \| Interlaken](https://test.holdmybag.net/en/location/balmers-hostel-interlaken/): Matten bei Interlaken, CH; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/balmers-hostel-interlaken/), [EN](https://test.holdmybag.net/en/location/balmers-hostel-interlaken/). Markdown: [DE](https://test.holdmybag.net/standort/balmers-hostel-interlaken.md), [EN](https://test.holdmybag.net/en/location/balmers-hostel-interlaken.md).
-- [Homaris Berlin West Side](https://test.holdmybag.net/en/location/homaris-berlin-west-side/): Berlin, DE; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/homaris-berlin-west-side/), [EN](https://test.holdmybag.net/en/location/homaris-berlin-west-side/). Markdown: [DE](https://test.holdmybag.net/standort/homaris-berlin-west-side.md), [EN](https://test.holdmybag.net/en/location/homaris-berlin-west-side.md).
-- [Homaris K48 Studios](https://test.holdmybag.net/en/location/homaris-k48-studios/): Berlin, DE; open 24/7; booking: online, QR code. Page: [DE](https://test.holdmybag.net/standort/homaris-k48-studios/), [EN](https://test.holdmybag.net/en/location/homaris-k48-studios/). Markdown: [DE](https://test.holdmybag.net/standort/homaris-k48-studios.md), [EN](https://test.holdmybag.net/en/location/homaris-k48-studios.md).
-- [Schulz Hotel Berliner Mauer](https://test.holdmybag.net/en/location/schulz-hotel-berliner-mauer/): Berlin Friedrichshain-Kreuzberg, DE; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/schulz-hotel-berliner-mauer/), [EN](https://test.holdmybag.net/en/location/schulz-hotel-berliner-mauer/). Markdown: [DE](https://test.holdmybag.net/standort/schulz-hotel-berliner-mauer.md), [EN](https://test.holdmybag.net/en/location/schulz-hotel-berliner-mauer.md).
+- [Bahnhof Zell am Ziller 2](https://test.holdmybag.net/en/location/bahnhof-zell-am-ziller/): Zell am Ziller, AT; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/bahnhof-zell-am-ziller/), [EN](https://test.holdmybag.net/en/location/bahnhof-zell-am-ziller/). Markdown: [DE](https://test.holdmybag.net/standort/bahnhof-zell-am-ziller.md), [EN](https://test.holdmybag.net/en/location/bahnhof-zell-am-ziller.md). Agents: prefilled link `https://booking.holdmybag.net/zillertaler-verkehrsbetriebe-ag/bahnhof-zell-am-ziller?from={first_day}&until={last_day}&boxes={size}:{count}`; sizes M, L; booked in days; API `https://admin.safecube.io/api/booking/v2/tenants/zillertaler-verkehrsbetriebe-ag/sites/bahnhof-zell-am-ziller`.
+- [Balmers Hostel \| Interlaken](https://test.holdmybag.net/en/location/balmers-hostel-interlaken/): Matten bei Interlaken, CH; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/balmers-hostel-interlaken/), [EN](https://test.holdmybag.net/en/location/balmers-hostel-interlaken/). Markdown: [DE](https://test.holdmybag.net/standort/balmers-hostel-interlaken.md), [EN](https://test.holdmybag.net/en/location/balmers-hostel-interlaken.md). Agents: prefilled link `https://booking.holdmybag.net/balmers-hostel/balmers-hostel-interlaken?fromDateTime={start}&hours={hours}&boxes={size}:{count}`; sizes S, M, L; booked in hours; package durations 6, 12, 24 hours only; API `https://admin.safecube.io/api/booking/v2/tenants/balmers-hostel/sites/balmers-hostel-interlaken`.
+- [Homaris Berlin West Side](https://test.holdmybag.net/en/location/homaris-berlin-west-side/): Berlin, DE; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/homaris-berlin-west-side/), [EN](https://test.holdmybag.net/en/location/homaris-berlin-west-side/). Markdown: [DE](https://test.holdmybag.net/standort/homaris-berlin-west-side.md), [EN](https://test.holdmybag.net/en/location/homaris-berlin-west-side.md). Agents: prefilled link `https://booking.holdmybag.net/homaris-ag/homaris-berlin-west-side?fromDateTime={start}&hours={hours}&boxes={size}:{count}`; sizes M, L, XL; booked in hours; package durations 1, 6, 12, 24 hours only; API `https://admin.safecube.io/api/booking/v2/tenants/homaris-ag/sites/homaris-berlin-west-side`.
+- [Homaris K48 Studios](https://test.holdmybag.net/en/location/homaris-k48-studios/): Berlin, DE; open 24/7; booking: online, QR code. Page: [DE](https://test.holdmybag.net/standort/homaris-k48-studios/), [EN](https://test.holdmybag.net/en/location/homaris-k48-studios/). Markdown: [DE](https://test.holdmybag.net/standort/homaris-k48-studios.md), [EN](https://test.holdmybag.net/en/location/homaris-k48-studios.md). Agents: prefilled link `https://booking.holdmybag.net/homaris-ag/homaris-apartmenthaus-coe48?fromDateTime={start}&hours={hours}&boxes={size}:{count}`; sizes S, M, L, XL; booked in hours; package durations 1, 6, 12, 24 hours only; API `https://admin.safecube.io/api/booking/v2/tenants/homaris-ag/sites/homaris-apartmenthaus-coe48`.
+- [Schulz Hotel Berliner Mauer](https://test.holdmybag.net/en/location/schulz-hotel-berliner-mauer/): Berlin Friedrichshain-Kreuzberg, DE; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/schulz-hotel-berliner-mauer/), [EN](https://test.holdmybag.net/en/location/schulz-hotel-berliner-mauer/). Markdown: [DE](https://test.holdmybag.net/standort/schulz-hotel-berliner-mauer.md), [EN](https://test.holdmybag.net/en/location/schulz-hotel-berliner-mauer.md). Agents: prefilled link `https://booking.holdmybag.net/hotel-schulz/stralauer-platz-36?fromDateTime={start}&hours={hours}&boxes={size}:{count}`; sizes S, M, L, XL; booked in hours; package durations 2, 4, 6, 12, 24 hours only; API `https://admin.safecube.io/api/booking/v2/tenants/hotel-schulz/sites/stralauer-platz-36`.
 - [Burghausen Stadtplatz](https://test.holdmybag.net/en/location/burghausen/): Burghausen, DE; open 24/7; booking: QR code. Page: [DE](https://test.holdmybag.net/standort/burghausen/), [EN](https://test.holdmybag.net/en/location/burghausen/). Markdown: [DE](https://test.holdmybag.net/standort/burghausen.md), [EN](https://test.holdmybag.net/en/location/burghausen.md).
 - [Holdmybag Locker Store Frankfurt am Main - Niddastr. 63](https://test.holdmybag.net/en/location/lockerstore-niddastrasse/): Frankfurt am Main, DE; open 24/7; booking: online, QR code, terminal. Page: [DE](https://test.holdmybag.net/standort/lockerstore-niddastrasse/), [EN](https://test.holdmybag.net/en/location/lockerstore-niddastrasse/). Markdown: [DE](https://test.holdmybag.net/standort/lockerstore-niddastrasse.md), [EN](https://test.holdmybag.net/en/location/lockerstore-niddastrasse.md).
 - [Im Wizemann Halle Stuttgart](https://test.holdmybag.net/en/location/im-wizemann-halle-stuttgart/): Stuttgart, DE; open 24/7; booking: online, QR code. Page: [DE](https://test.holdmybag.net/standort/im-wizemann-halle-stuttgart/), [EN](https://test.holdmybag.net/en/location/im-wizemann-halle-stuttgart/). Markdown: [DE](https://test.holdmybag.net/standort/im-wizemann-halle-stuttgart.md), [EN](https://test.holdmybag.net/en/location/im-wizemann-halle-stuttgart.md).
@@ -91,14 +102,31 @@ Open 24/7.
 - On site by smartphone: Scan the QR code on the locker, choose a compartment and pay on your phone. Payment methods: Card, Apple Pay, Google Pay, PayPal.
 - On site at the terminal: Choose a compartment on the screen and pay by card or contactless at the terminal. Payment methods: Card, Apple Pay, Google Pay.
 
+##### For AI agents
+
+AI agents may book this location on behalf of their user. Booking guide for AI agents: https://booking.holdmybag.net/llms.txt
+
+- Tenant ID: `fire-and-ice-ischgl`
+- Site ID: `fire-and-ice`
+- Booked in: hours
+- Locker sizes (`boxes`): M, L
+- Prefilled booking link: `https://booking.holdmybag.net/fire-and-ice-ischgl/fire-and-ice?fromDateTime={start}&hours={hours}&boxes={size}:{count}`
+- Placeholders:
+  - `{start}`: start as an ISO 8601 date-time, `YYYY-MM-DDTHH:MM`; without an offset it is local time at the location
+  - `{hours}`: number of hours; only one of these durations: 4, 6 (package prices; the booking page drops other values)
+  - `{size}:{count}`: locker size and quantity; several sizes separated by commas, e.g. `M:2,L:1`
+- Booking API of this location (readable with a plain GET: check `onlineBookingAvailable`, `bookingUnit`, `boxes[].type` and `boxes[].packagePrice` before handing over the link): https://admin.safecube.io/api/booking/v2/tenants/fire-and-ice-ischgl/sites/fire-and-ice
+
+Hand the link to your user: they check the price, accept the terms and pay on the booking page. Never pay or accept the terms for the user.
+
 #### Prices
 
 Package prices (total):
 
 | Duration | M | L |
 | --- | --- | --- |
-| 4 hrs | 6,00 € | 8,00 € |
-| 6 hrs | 12,00 € | 16,00 € |
+| 4 hrs | €6.00 | €8.00 |
+| 6 hrs | €12.00 | €16.00 |
 
 Package price: covers the entire booking period.
 
@@ -152,16 +180,33 @@ Open 24/7.
 - On site by smartphone: Scan the QR code on the locker, choose a compartment and pay on your phone. Payment methods: Card, Apple Pay, Google Pay, PayPal.
 - On site at the terminal: Choose a compartment on the screen and pay by card or contactless at the terminal. Payment methods: Card, Apple Pay, Google Pay.
 
+##### For AI agents
+
+AI agents may book this location on behalf of their user. Booking guide for AI agents: https://booking.holdmybag.net/llms.txt
+
+- Tenant ID: `wyndham-salzburg`
+- Site ID: `wyndham-hotel-salzburg`
+- Booked in: hours
+- Locker sizes (`boxes`): S, M, L
+- Prefilled booking link: `https://booking.holdmybag.net/wyndham-salzburg/wyndham-hotel-salzburg?fromDateTime={start}&hours={hours}&boxes={size}:{count}`
+- Placeholders:
+  - `{start}`: start as an ISO 8601 date-time, `YYYY-MM-DDTHH:MM`; without an offset it is local time at the location
+  - `{hours}`: number of hours; only one of these durations: 1, 6, 12, 24 (package prices; the booking page drops other values)
+  - `{size}:{count}`: locker size and quantity; several sizes separated by commas, e.g. `M:2,L:1`
+- Booking API of this location (readable with a plain GET: check `onlineBookingAvailable`, `bookingUnit`, `boxes[].type` and `boxes[].packagePrice` before handing over the link): https://admin.safecube.io/api/booking/v2/tenants/wyndham-salzburg/sites/wyndham-hotel-salzburg
+
+Hand the link to your user: they check the price, accept the terms and pay on the booking page. Never pay or accept the terms for the user.
+
 #### Prices
 
 Package prices (total):
 
 | Duration | S | M | L |
 | --- | --- | --- | --- |
-| 1 hr | 2,50 € | 3,50 € | 4,50 € |
-| 6 hrs | 4,50 € | 5,50 € | 6,50 € |
-| 12 hrs | 5,50 € | 7,50 € | 9,50 € |
-| 24 hrs | 7,50 € | 9,50 € | 12,50 € |
+| 1 hr | €2.50 | €3.50 | €4.50 |
+| 6 hrs | €4.50 | €5.50 | €6.50 |
+| 12 hrs | €5.50 | €7.50 | €9.50 |
+| 24 hrs | €7.50 | €9.50 | €12.50 |
 
 Package price: covers the entire booking period.
 
@@ -219,11 +264,11 @@ Open 24/7.
 
 | Size | Price |
 | --- | --- |
-| XS | 3 €/day |
-| S | 6 €/day |
-| M | 8 €/day |
-| L | 12 €/day |
-| SKI | 18 €/day |
+| XS | €3 / day |
+| S | €6 / day |
+| M | €8 / day |
+| L | €12 / day |
+| SKI | €18 / day |
 
 #### Locker sizes
 
@@ -275,15 +320,32 @@ Open 24/7.
 - On site by smartphone: Scan the QR code on the locker, choose a compartment and pay on your phone. Payment methods: Card, Apple Pay, Google Pay, PayPal.
 - On site at the terminal: Choose a compartment on the screen and pay by card or contactless at the terminal. Payment methods: Card, Apple Pay, Google Pay.
 
+##### For AI agents
+
+AI agents may book this location on behalf of their user. Booking guide for AI agents: https://booking.holdmybag.net/llms.txt
+
+- Tenant ID: `three-friends`
+- Site ID: `heymi-apartments`
+- Booked in: hours
+- Locker sizes (`boxes`): S, M, L, XL, XXL
+- Prefilled booking link: `https://booking.holdmybag.net/three-friends/heymi-apartments?fromDateTime={start}&hours={hours}&boxes={size}:{count}`
+- Placeholders:
+  - `{start}`: start as an ISO 8601 date-time, `YYYY-MM-DDTHH:MM`; without an offset it is local time at the location
+  - `{hours}`: number of hours; only one of these durations: 3, 6, 12 (package prices; the booking page drops other values)
+  - `{size}:{count}`: locker size and quantity; several sizes separated by commas, e.g. `M:2,L:1`
+- Booking API of this location (readable with a plain GET: check `onlineBookingAvailable`, `bookingUnit`, `boxes[].type` and `boxes[].packagePrice` before handing over the link): https://admin.safecube.io/api/booking/v2/tenants/three-friends/sites/heymi-apartments
+
+Hand the link to your user: they check the price, accept the terms and pay on the booking page. Never pay or accept the terms for the user.
+
 #### Prices
 
 Package prices (total):
 
 | Duration | S | M | L | XL | XXL |
 | --- | --- | --- | --- | --- | --- |
-| 3 hrs | 2,00 € | 3,00 € | 3,50 € | 4,00 € | 6,00 € |
-| 6 hrs | 4,00 € | 5,00 € | 6,00 € | 7,00 € | 10,00 € |
-| 12 hrs | 6,00 € | 8,00 € | 9,00 € | 10,00 € | 12,00 € |
+| 3 hrs | €2.00 | €3.00 | €3.50 | €4.00 | €6.00 |
+| 6 hrs | €4.00 | €5.00 | €6.00 | €7.00 | €10.00 |
+| 12 hrs | €6.00 | €8.00 | €9.00 | €10.00 | €12.00 |
 
 Package price: covers the entire booking period.
 
@@ -342,15 +404,32 @@ Open 24/7.
 - On site by smartphone: Scan the QR code on the locker, choose a compartment and pay on your phone. Payment methods: Card, Apple Pay, Google Pay, PayPal.
 - On site at the terminal: Choose a compartment on the screen and pay by card or contactless at the terminal. Payment methods: Card, Apple Pay, Google Pay, PayPal.
 
+##### For AI agents
+
+AI agents may book this location on behalf of their user. Booking guide for AI agents: https://booking.holdmybag.net/llms.txt
+
+- Tenant ID: `three-friends`
+- Site ID: `heymi-apartments-zieglergasse`
+- Booked in: hours
+- Locker sizes (`boxes`): S, M, L
+- Prefilled booking link: `https://booking.holdmybag.net/three-friends/heymi-apartments-zieglergasse?fromDateTime={start}&hours={hours}&boxes={size}:{count}`
+- Placeholders:
+  - `{start}`: start as an ISO 8601 date-time, `YYYY-MM-DDTHH:MM`; without an offset it is local time at the location
+  - `{hours}`: number of hours; only one of these durations: 3, 6, 12 (package prices; the booking page drops other values)
+  - `{size}:{count}`: locker size and quantity; several sizes separated by commas, e.g. `M:2,L:1`
+- Booking API of this location (readable with a plain GET: check `onlineBookingAvailable`, `bookingUnit`, `boxes[].type` and `boxes[].packagePrice` before handing over the link): https://admin.safecube.io/api/booking/v2/tenants/three-friends/sites/heymi-apartments-zieglergasse
+
+Hand the link to your user: they check the price, accept the terms and pay on the booking page. Never pay or accept the terms for the user.
+
 #### Prices
 
 Package prices (total):
 
 | Duration | S | M | L |
 | --- | --- | --- | --- |
-| 3 hrs | 3,50 € | 4,00 € | 5,00 € |
-| 6 hrs | 6,00 € | 7,00 € | 10,00 € |
-| 12 hrs | 9,00 € | 10,00 € | 12,00 € |
+| 3 hrs | €3.50 | €4.00 | €5.00 |
+| 6 hrs | €6.00 | €7.00 | €10.00 |
+| 12 hrs | €9.00 | €10.00 | €12.00 |
 
 Package price: covers the entire booking period.
 
@@ -426,14 +505,31 @@ Open 24/7.
 - On site by smartphone: Scan the QR code on the locker, choose a compartment and pay on your phone.
 - On site at the terminal: Choose a compartment on the screen and pay by card or contactless at the terminal. Payment methods: Card, Apple Pay, Google Pay.
 
+##### For AI agents
+
+AI agents may book this location on behalf of their user. Booking guide for AI agents: https://booking.holdmybag.net/llms.txt
+
+- Tenant ID: `elenas-apartments`
+- Site ID: `city-stay-vienna-stephansplatz`
+- Booked in: days
+- Locker sizes (`boxes`): XS, S, M, L
+- Prefilled booking link: `https://booking.holdmybag.net/elenas-apartments/city-stay-vienna-stephansplatz?from={first_day}&until={last_day}&boxes={size}:{count}`
+- Placeholders:
+  - `{first_day}`: first day, `YYYY-MM-DD`
+  - `{last_day}`: last day (inclusive), `YYYY-MM-DD`
+  - `{size}:{count}`: locker size and quantity; several sizes separated by commas, e.g. `M:2,L:1`
+- Booking API of this location (readable with a plain GET: check `onlineBookingAvailable`, `bookingUnit`, `boxes[].type` and `boxes[].packagePrice` before handing over the link): https://admin.safecube.io/api/booking/v2/tenants/elenas-apartments/sites/city-stay-vienna-stephansplatz
+
+Hand the link to your user: they check the price, accept the terms and pay on the booking page. Never pay or accept the terms for the user.
+
 #### Prices
 
 | Size | Price |
 | --- | --- |
-| XS | 4,5 €/day |
-| S | 5,9 €/day |
-| M | 7,9 €/day |
-| L | 9,9 €/day |
+| XS | €4.50 / day |
+| S | €5.90 / day |
+| M | €7.90 / day |
+| L | €9.90 / day |
 
 #### Locker sizes
 
@@ -499,7 +595,7 @@ Package prices (total):
 
 | Duration | S | M | L | XL |
 | --- | --- | --- | --- | --- |
-| 2 hrs | 3,00 € | 3,50 € | 4,00 € | 6,00 € |
+| 2 hrs | €3.00 | €3.50 | €4.00 | €6.00 |
 
 Package price: covers the entire booking period.
 
@@ -563,12 +659,29 @@ Open 24/7.
 - On site by smartphone: Scan the QR code on the locker, choose a compartment and pay on your phone. Payment methods: Card, Apple Pay, Google Pay, PayPal.
 - On site at the terminal: Choose a compartment on the screen and pay by card or contactless at the terminal. Payment methods: Card, Apple Pay, Google Pay.
 
+##### For AI agents
+
+AI agents may book this location on behalf of their user. Booking guide for AI agents: https://booking.holdmybag.net/llms.txt
+
+- Tenant ID: `zillertaler-verkehrsbetriebe-ag`
+- Site ID: `bahnhof-zell-am-ziller`
+- Booked in: days
+- Locker sizes (`boxes`): M, L
+- Prefilled booking link: `https://booking.holdmybag.net/zillertaler-verkehrsbetriebe-ag/bahnhof-zell-am-ziller?from={first_day}&until={last_day}&boxes={size}:{count}`
+- Placeholders:
+  - `{first_day}`: first day, `YYYY-MM-DD`
+  - `{last_day}`: last day (inclusive), `YYYY-MM-DD`
+  - `{size}:{count}`: locker size and quantity; several sizes separated by commas, e.g. `M:2,L:1`
+- Booking API of this location (readable with a plain GET: check `onlineBookingAvailable`, `bookingUnit`, `boxes[].type` and `boxes[].packagePrice` before handing over the link): https://admin.safecube.io/api/booking/v2/tenants/zillertaler-verkehrsbetriebe-ag/sites/bahnhof-zell-am-ziller
+
+Hand the link to your user: they check the price, accept the terms and pay on the booking page. Never pay or accept the terms for the user.
+
 #### Prices
 
 | Size | Price |
 | --- | --- |
-| M | 2 €/day |
-| L | 8 €/day |
+| M | €2 / day |
+| L | €8 / day |
 
 #### Locker sizes
 
@@ -622,15 +735,32 @@ Open 24/7.
 - On site by smartphone: Scan the QR code on the locker, choose a compartment and pay on your phone. Payment methods: Card, Apple Pay, Google Pay, PayPal, TWINT.
 - On site at the terminal: Choose a compartment on the screen and pay by card or contactless at the terminal. Payment methods: Card, Apple Pay, Google Pay, PayPal, TWINT.
 
+##### For AI agents
+
+AI agents may book this location on behalf of their user. Booking guide for AI agents: https://booking.holdmybag.net/llms.txt
+
+- Tenant ID: `balmers-hostel`
+- Site ID: `balmers-hostel-interlaken`
+- Booked in: hours
+- Locker sizes (`boxes`): S, M, L
+- Prefilled booking link: `https://booking.holdmybag.net/balmers-hostel/balmers-hostel-interlaken?fromDateTime={start}&hours={hours}&boxes={size}:{count}`
+- Placeholders:
+  - `{start}`: start as an ISO 8601 date-time, `YYYY-MM-DDTHH:MM`; without an offset it is local time at the location
+  - `{hours}`: number of hours; only one of these durations: 6, 12, 24 (package prices; the booking page drops other values)
+  - `{size}:{count}`: locker size and quantity; several sizes separated by commas, e.g. `M:2,L:1`
+- Booking API of this location (readable with a plain GET: check `onlineBookingAvailable`, `bookingUnit`, `boxes[].type` and `boxes[].packagePrice` before handing over the link): https://admin.safecube.io/api/booking/v2/tenants/balmers-hostel/sites/balmers-hostel-interlaken
+
+Hand the link to your user: they check the price, accept the terms and pay on the booking page. Never pay or accept the terms for the user.
+
 #### Prices
 
 Package prices (total):
 
 | Duration | S | M | L |
 | --- | --- | --- | --- |
-| 6 hrs | 3,00 CHF | 4,00 CHF | 6,00 CHF |
-| 12 hrs | 5,00 CHF | 7,00 CHF | 8,00 CHF |
-| 24 hrs | 6,00 CHF | 9,00 CHF | 10,00 CHF |
+| 6 hrs | CHF 3.00 | CHF 4.00 | CHF 6.00 |
+| 12 hrs | CHF 5.00 | CHF 7.00 | CHF 8.00 |
+| 24 hrs | CHF 6.00 | CHF 9.00 | CHF 10.00 |
 
 Package price: covers the entire booking period.
 
@@ -686,16 +816,33 @@ Open 24/7.
 - On site by smartphone: Scan the QR code on the locker, choose a compartment and pay on your phone. Payment methods: Card, Apple Pay, Google Pay, PayPal.
 - On site at the terminal: Choose a compartment on the screen and pay by card or contactless at the terminal. Payment methods: Card, Apple Pay, Google Pay, PayPal.
 
+##### For AI agents
+
+AI agents may book this location on behalf of their user. Booking guide for AI agents: https://booking.holdmybag.net/llms.txt
+
+- Tenant ID: `homaris-ag`
+- Site ID: `homaris-berlin-west-side`
+- Booked in: hours
+- Locker sizes (`boxes`): M, L, XL
+- Prefilled booking link: `https://booking.holdmybag.net/homaris-ag/homaris-berlin-west-side?fromDateTime={start}&hours={hours}&boxes={size}:{count}`
+- Placeholders:
+  - `{start}`: start as an ISO 8601 date-time, `YYYY-MM-DDTHH:MM`; without an offset it is local time at the location
+  - `{hours}`: number of hours; only one of these durations: 1, 6, 12, 24 (package prices; the booking page drops other values)
+  - `{size}:{count}`: locker size and quantity; several sizes separated by commas, e.g. `M:2,L:1`
+- Booking API of this location (readable with a plain GET: check `onlineBookingAvailable`, `bookingUnit`, `boxes[].type` and `boxes[].packagePrice` before handing over the link): https://admin.safecube.io/api/booking/v2/tenants/homaris-ag/sites/homaris-berlin-west-side
+
+Hand the link to your user: they check the price, accept the terms and pay on the booking page. Never pay or accept the terms for the user.
+
 #### Prices
 
 Package prices (total):
 
 | Duration | M | L | XL |
 | --- | --- | --- | --- |
-| 1 hr | 2,50 € | 3,50 € | 4,50 € |
-| 6 hrs | 3,50 € | 6,00 € | 7,00 € |
-| 12 hrs | 5,00 € | 7,00 € | 8,50 € |
-| 24 hrs | 7,00 € | 9,00 € | 11,50 € |
+| 1 hr | €2.50 | €3.50 | €4.50 |
+| 6 hrs | €3.50 | €6.00 | €7.00 |
+| 12 hrs | €5.00 | €7.00 | €8.50 |
+| 24 hrs | €7.00 | €9.00 | €11.50 |
 
 Package price: covers the entire booking period.
 
@@ -753,16 +900,33 @@ Open 24/7.
 - On site by smartphone: Scan the QR code on the locker, choose a compartment and pay on your phone.
 - On site at the terminal: not available at this location.
 
+##### For AI agents
+
+AI agents may book this location on behalf of their user. Booking guide for AI agents: https://booking.holdmybag.net/llms.txt
+
+- Tenant ID: `homaris-ag`
+- Site ID: `homaris-apartmenthaus-coe48`
+- Booked in: hours
+- Locker sizes (`boxes`): S, M, L, XL
+- Prefilled booking link: `https://booking.holdmybag.net/homaris-ag/homaris-apartmenthaus-coe48?fromDateTime={start}&hours={hours}&boxes={size}:{count}`
+- Placeholders:
+  - `{start}`: start as an ISO 8601 date-time, `YYYY-MM-DDTHH:MM`; without an offset it is local time at the location
+  - `{hours}`: number of hours; only one of these durations: 1, 6, 12, 24 (package prices; the booking page drops other values)
+  - `{size}:{count}`: locker size and quantity; several sizes separated by commas, e.g. `M:2,L:1`
+- Booking API of this location (readable with a plain GET: check `onlineBookingAvailable`, `bookingUnit`, `boxes[].type` and `boxes[].packagePrice` before handing over the link): https://admin.safecube.io/api/booking/v2/tenants/homaris-ag/sites/homaris-apartmenthaus-coe48
+
+Hand the link to your user: they check the price, accept the terms and pay on the booking page. Never pay or accept the terms for the user.
+
 #### Prices
 
 Package prices (total):
 
 | Duration | S | M | L | XL |
 | --- | --- | --- | --- | --- |
-| 1 hr | 2,50 € | 2,50 € | 3,00 € | 4,50 € |
-| 6 hrs | 3,50 € | 3,50 € | 5,50 € | 7,50 € |
-| 12 hrs | 5,00 € | 5,00 € | 7,00 € | 8,50 € |
-| 24 hrs | 7,00 € | 7,00 € | 9,00 € | 11,50 € |
+| 1 hr | €2.50 | €2.50 | €3.00 | €4.50 |
+| 6 hrs | €3.50 | €3.50 | €5.50 | €7.50 |
+| 12 hrs | €5.00 | €5.00 | €7.00 | €8.50 |
+| 24 hrs | €7.00 | €7.00 | €9.00 | €11.50 |
 
 Package price: covers the entire booking period.
 
@@ -810,17 +974,34 @@ Open 24/7.
 - On site by smartphone: Scan the QR code on the locker, choose a compartment and pay on your phone. Payment methods: Card.
 - On site at the terminal: Choose a compartment on the screen and pay by card or contactless at the terminal. Payment methods: Card.
 
+##### For AI agents
+
+AI agents may book this location on behalf of their user. Booking guide for AI agents: https://booking.holdmybag.net/llms.txt
+
+- Tenant ID: `hotel-schulz`
+- Site ID: `stralauer-platz-36`
+- Booked in: hours
+- Locker sizes (`boxes`): S, M, L, XL
+- Prefilled booking link: `https://booking.holdmybag.net/hotel-schulz/stralauer-platz-36?fromDateTime={start}&hours={hours}&boxes={size}:{count}`
+- Placeholders:
+  - `{start}`: start as an ISO 8601 date-time, `YYYY-MM-DDTHH:MM`; without an offset it is local time at the location
+  - `{hours}`: number of hours; only one of these durations: 2, 4, 6, 12, 24 (package prices; the booking page drops other values)
+  - `{size}:{count}`: locker size and quantity; several sizes separated by commas, e.g. `M:2,L:1`
+- Booking API of this location (readable with a plain GET: check `onlineBookingAvailable`, `bookingUnit`, `boxes[].type` and `boxes[].packagePrice` before handing over the link): https://admin.safecube.io/api/booking/v2/tenants/hotel-schulz/sites/stralauer-platz-36
+
+Hand the link to your user: they check the price, accept the terms and pay on the booking page. Never pay or accept the terms for the user.
+
 #### Prices
 
 Package prices (total):
 
 | Duration | S | M | L | XL |
 | --- | --- | --- | --- | --- |
-| 2 hrs | 1,50 € | 2,50 € | 3,50 € | 4,50 € |
-| 4 hrs | 2,50 € | 3,50 € | 4,50 € | 5,50 € |
-| 6 hrs | 3,50 € | 4,50 € | 5,50 € | 6,50 € |
-| 12 hrs | 5,50 € | 6,50 € | 7,50 € | 8,50 € |
-| 24 hrs | 9,50 € | 10,50 € | 11,50 € | 12,50 € |
+| 2 hrs | €1.50 | €2.50 | €3.50 | €4.50 |
+| 4 hrs | €2.50 | €3.50 | €4.50 | €5.50 |
+| 6 hrs | €3.50 | €4.50 | €5.50 | €6.50 |
+| 12 hrs | €5.50 | €6.50 | €7.50 | €8.50 |
+| 24 hrs | €9.50 | €10.50 | €11.50 | €12.50 |
 
 Package price: covers the entire booking period.
 
@@ -887,7 +1068,7 @@ Package prices (total):
 
 | Duration | M |
 | --- | --- |
-| 24 hrs | 0,00 € |
+| 24 hrs | €0.00 |
 
 Package price: covers the entire booking period.
 
@@ -950,10 +1131,10 @@ Package prices (total):
 
 | Duration | M | L | XL |
 | --- | --- | --- | --- |
-| 2 hrs | 2,00 € | 3,00 € | 4,00 € |
-| 4 hrs | 3,50 € | 5,00 € | 6,50 € |
-| 6 hrs | 4,00 € | 6,00 € | 8,00 € |
-| 24 hrs | 5,00 € | 7,00 € | 10,00 € |
+| 2 hrs | €2.00 | €3.00 | €4.00 |
+| 4 hrs | €3.50 | €5.00 | €6.50 |
+| 6 hrs | €4.00 | €6.00 | €8.00 |
+| 24 hrs | €5.00 | €7.00 | €10.00 |
 
 Package price: covers the entire booking period.
 
@@ -1025,7 +1206,7 @@ Package prices (total):
 
 | Duration | S | M | XL |
 | --- | --- | --- | --- |
-| 1 day | 3,00 € | 5,00 € | 8,00 € |
+| 1 day | €3.00 | €5.00 | €8.00 |
 
 Package price: covers the entire booking period.
 
@@ -1082,7 +1263,7 @@ Package prices (total):
 
 | Duration | S | M |
 | --- | --- | --- |
-| 12 hrs | 3,00 € | 5,00 € |
+| 12 hrs | €3.00 | €5.00 |
 
 Package price: covers the entire booking period.
 
@@ -1151,8 +1332,8 @@ Package prices (total):
 
 | Duration | S | M | L | XL |
 | --- | --- | --- | --- | --- |
-| 4 hrs | 3,00 € | 3,50 € | 4,00 € | 7,00 € |
-| 8 hrs | 5,00 € | 6,50 € | 6,50 € | 10,00 € |
+| 4 hrs | €3.00 | €3.50 | €4.00 | €7.00 |
+| 8 hrs | €5.00 | €6.50 | €6.50 | €10.00 |
 
 Package price: covers the entire booking period.
 

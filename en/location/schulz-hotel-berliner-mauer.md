@@ -24,17 +24,34 @@ Open 24/7.
 - On site by smartphone: Scan the QR code on the locker, choose a compartment and pay on your phone. Payment methods: Card.
 - On site at the terminal: Choose a compartment on the screen and pay by card or contactless at the terminal. Payment methods: Card.
 
+### For AI agents
+
+AI agents may book this location on behalf of their user. Booking guide for AI agents: https://booking.holdmybag.net/llms.txt
+
+- Tenant ID: `hotel-schulz`
+- Site ID: `stralauer-platz-36`
+- Booked in: hours
+- Locker sizes (`boxes`): S, M, L, XL
+- Prefilled booking link: `https://booking.holdmybag.net/hotel-schulz/stralauer-platz-36?fromDateTime={start}&hours={hours}&boxes={size}:{count}`
+- Placeholders:
+  - `{start}`: start as an ISO 8601 date-time, `YYYY-MM-DDTHH:MM`; without an offset it is local time at the location
+  - `{hours}`: number of hours; only one of these durations: 2, 4, 6, 12, 24 (package prices; the booking page drops other values)
+  - `{size}:{count}`: locker size and quantity; several sizes separated by commas, e.g. `M:2,L:1`
+- Booking API of this location (readable with a plain GET: check `onlineBookingAvailable`, `bookingUnit`, `boxes[].type` and `boxes[].packagePrice` before handing over the link): https://admin.safecube.io/api/booking/v2/tenants/hotel-schulz/sites/stralauer-platz-36
+
+Hand the link to your user: they check the price, accept the terms and pay on the booking page. Never pay or accept the terms for the user.
+
 ## Prices
 
 Package prices (total):
 
 | Duration | S | M | L | XL |
 | --- | --- | --- | --- | --- |
-| 2 hrs | 1,50 € | 2,50 € | 3,50 € | 4,50 € |
-| 4 hrs | 2,50 € | 3,50 € | 4,50 € | 5,50 € |
-| 6 hrs | 3,50 € | 4,50 € | 5,50 € | 6,50 € |
-| 12 hrs | 5,50 € | 6,50 € | 7,50 € | 8,50 € |
-| 24 hrs | 9,50 € | 10,50 € | 11,50 € | 12,50 € |
+| 2 hrs | €1.50 | €2.50 | €3.50 | €4.50 |
+| 4 hrs | €2.50 | €3.50 | €4.50 | €5.50 |
+| 6 hrs | €3.50 | €4.50 | €5.50 | €6.50 |
+| 12 hrs | €5.50 | €6.50 | €7.50 | €8.50 |
+| 24 hrs | €9.50 | €10.50 | €11.50 | €12.50 |
 
 Package price: covers the entire booking period.
 

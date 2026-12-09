@@ -48,14 +48,31 @@ Open 24/7.
 - On site by smartphone: Scan the QR code on the locker, choose a compartment and pay on your phone.
 - On site at the terminal: Choose a compartment on the screen and pay by card or contactless at the terminal. Payment methods: Card, Apple Pay, Google Pay.
 
+### For AI agents
+
+AI agents may book this location on behalf of their user. Booking guide for AI agents: https://booking.holdmybag.net/llms.txt
+
+- Tenant ID: `elenas-apartments`
+- Site ID: `city-stay-vienna-stephansplatz`
+- Booked in: days
+- Locker sizes (`boxes`): XS, S, M, L
+- Prefilled booking link: `https://booking.holdmybag.net/elenas-apartments/city-stay-vienna-stephansplatz?from={first_day}&until={last_day}&boxes={size}:{count}`
+- Placeholders:
+  - `{first_day}`: first day, `YYYY-MM-DD`
+  - `{last_day}`: last day (inclusive), `YYYY-MM-DD`
+  - `{size}:{count}`: locker size and quantity; several sizes separated by commas, e.g. `M:2,L:1`
+- Booking API of this location (readable with a plain GET: check `onlineBookingAvailable`, `bookingUnit`, `boxes[].type` and `boxes[].packagePrice` before handing over the link): https://admin.safecube.io/api/booking/v2/tenants/elenas-apartments/sites/city-stay-vienna-stephansplatz
+
+Hand the link to your user: they check the price, accept the terms and pay on the booking page. Never pay or accept the terms for the user.
+
 ## Prices
 
 | Size | Price |
 | --- | --- |
-| XS | 4,5 €/day |
-| S | 5,9 €/day |
-| M | 7,9 €/day |
-| L | 9,9 €/day |
+| XS | €4.50 / day |
+| S | €5.90 / day |
+| M | €7.90 / day |
+| L | €9.90 / day |
 
 ## Locker sizes
 

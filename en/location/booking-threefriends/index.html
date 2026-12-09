@@ -282,12 +282,15 @@
     "@type": "ReserveAction",
     "target": {
       "@type": "EntryPoint",
-      "urlTemplate": "https://booking.holdmybag.net/three-friends/heymi-apartments/dates",
+      "urlTemplate": "https://booking.holdmybag.net/three-friends/heymi-apartments?fromDateTime={fromDateTime}&hours={hours}&boxes={boxes}",
       "actionPlatform": [
         "https://schema.org/DesktopWebPlatform",
         "https://schema.org/MobileWebPlatform"
       ]
-    }
+    },
+    "fromDateTime-input": "required name=fromDateTime",
+    "hours-input": "required name=hours",
+    "boxes-input": "required name=boxes"
   }
 }
 </script>
@@ -295,7 +298,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/site.css?v=36e846c68b"><link rel="alternate" type="text/markdown" href="/en/location/booking-threefriends.md">
-</head>
+  <!--hmb:stub-referrer--></head>
 <body><div class="stage-banner" role="alert">STAGE — preview content</div><header class="site-header">
   <div class="site-header-inner">
     <a class="site-brand" href="/en/">
@@ -362,9 +365,9 @@
         <div class="card"><p class="price-sizes-cap mute">Package prices (total)</p>
           <table class="size-tbl">
   <tr><th>Duration</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>XXL</th></tr>  <tr>
-    <td>3 hrs</td>    <td>2,00 €</td>    <td>3,00 €</td>    <td>3,50 €</td>    <td>4,00 €</td>    <td>6,00 €</td>  </tr>  <tr>
-    <td>6 hrs</td>    <td>4,00 €</td>    <td>5,00 €</td>    <td>6,00 €</td>    <td>7,00 €</td>    <td>10,00 €</td>  </tr>  <tr>
-    <td>12 hrs</td>    <td>6,00 €</td>    <td>8,00 €</td>    <td>9,00 €</td>    <td>10,00 €</td>    <td>12,00 €</td>  </tr></table><p class="mute" style="margin:6px 0 0;font-size:var(--fs-sm)">Package price: covers the entire booking — 3 hrs cost 2,00 €, not 3 × the single-unit rate.</p>          <table class="size-tbl">
+    <td>3 hrs</td>    <td>€2.00</td>    <td>€3.00</td>    <td>€3.50</td>    <td>€4.00</td>    <td>€6.00</td>  </tr>  <tr>
+    <td>6 hrs</td>    <td>€4.00</td>    <td>€5.00</td>    <td>€6.00</td>    <td>€7.00</td>    <td>€10.00</td>  </tr>  <tr>
+    <td>12 hrs</td>    <td>€6.00</td>    <td>€8.00</td>    <td>€9.00</td>    <td>€10.00</td>    <td>€12.00</td>  </tr></table><p class="mute" style="margin:6px 0 0;font-size:var(--fs-sm)">Package price: covers the entire booking — 3 hrs cost €2.00, not 3 × the single-unit rate.</p>          <table class="size-tbl">
             <tr><th>Size</th><th>Dimensions (W×H×D)</th><th>Note</th></tr>            <tr><td>S</td>
               <td>46 × 13 × 45 cm</td>
               <td>Jacke / Handtasche</td></tr>            <tr><td>M</td>
@@ -394,9 +397,9 @@
       <div class="card">        <p class="mute" style="margin:0;font-size:var(--fs-sm)">Prices</p><p class="price-sizes-cap mute">Package prices (total)</p>
         <table class="size-tbl">
   <tr><th>Duration</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>XXL</th></tr>  <tr>
-    <td>3 hrs</td>    <td>2,00 €</td>    <td>3,00 €</td>    <td>3,50 €</td>    <td>4,00 €</td>    <td>6,00 €</td>  </tr>  <tr>
-    <td>6 hrs</td>    <td>4,00 €</td>    <td>5,00 €</td>    <td>6,00 €</td>    <td>7,00 €</td>    <td>10,00 €</td>  </tr>  <tr>
-    <td>12 hrs</td>    <td>6,00 €</td>    <td>8,00 €</td>    <td>9,00 €</td>    <td>10,00 €</td>    <td>12,00 €</td>  </tr></table><p class="mute" style="margin:6px 0 0;font-size:var(--fs-xs)">Package price: covers the entire booking — 3 hrs cost 2,00 €, not 3 × the single-unit rate.</p><div class="badges" style="margin:8px 0 14px"><span class="badge badge-online">🔒 Book online</span><span class="badge badge-onsite">📱 Book on-site</span><span class="badge badge-247">🕑 24/7</span></div>        <a class="btn btn-primary btn-block" href="https://booking.holdmybag.net/three-friends/heymi-apartments/dates" rel="noopener" target="_blank" style="margin-bottom:8px">Book now</a>        <hr style="border:0;border-top:1px solid var(--hmb-border);margin:16px 0">
+    <td>3 hrs</td>    <td>€2.00</td>    <td>€3.00</td>    <td>€3.50</td>    <td>€4.00</td>    <td>€6.00</td>  </tr>  <tr>
+    <td>6 hrs</td>    <td>€4.00</td>    <td>€5.00</td>    <td>€6.00</td>    <td>€7.00</td>    <td>€10.00</td>  </tr>  <tr>
+    <td>12 hrs</td>    <td>€6.00</td>    <td>€8.00</td>    <td>€9.00</td>    <td>€10.00</td>    <td>€12.00</td>  </tr></table><p class="mute" style="margin:6px 0 0;font-size:var(--fs-xs)">Package price: covers the entire booking — 3 hrs cost €2.00, not 3 × the single-unit rate.</p><div class="badges" style="margin:8px 0 14px"><span class="badge badge-online">🔒 Book online</span><span class="badge badge-onsite">📱 Book on-site</span><span class="badge badge-247">🕑 24/7</span></div>        <a class="btn btn-primary btn-block" href="https://booking.holdmybag.net/three-friends/heymi-apartments/dates" rel="noopener" target="_blank" style="margin-bottom:8px">Book now</a>        <hr style="border:0;border-top:1px solid var(--hmb-border);margin:16px 0">
         <p class="mute" style="font-size:var(--fs-sm);margin:0"><a href="https://www.google.com/maps/dir/?api=1&destination=48.2012334%2C16.3500876" rel="noopener" target="_blank">🧭 Open directions</a></p>      </div>
     </aside>
   </div><div class="action-bar"><a class="btn btn-primary" href="https://booking.holdmybag.net/three-friends/heymi-apartments/dates" rel="noopener" target="_blank">Book now</a>  </div>
@@ -442,7 +445,7 @@
       Design: <a href="https://html5up.net" rel="noopener" target="_blank">HTML5 UP</a>
     </small>
   </div>
-  <p class="site-footer-updated">Last updated <time class="site-publish-time" datetime="2026-11-28T19:37:11.960251+01:00">28.11.2026, 19:37 (CET)</time></p>
+  <p class="site-footer-updated">Last updated <time class="site-publish-time" datetime="2026-12-09T19:21:57.868764+01:00">09.12.2026, 19:21 (CET)</time></p>
 </footer><div id="hmb-consent" data-cookie-name="hmb_consent_test" data-cookie-domain="" data-modal="1" hidden>
   <!-- Dialog wird zur Laufzeit von /assets/js/consent.js gerendert (HMB-K6, E-348). -->
 </div>

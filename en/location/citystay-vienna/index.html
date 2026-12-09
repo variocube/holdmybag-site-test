@@ -126,12 +126,15 @@
     "@type": "ReserveAction",
     "target": {
       "@type": "EntryPoint",
-      "urlTemplate": "https://booking.holdmybag.net/elenas-apartments/city-stay-vienna-stephansplatz/dates",
+      "urlTemplate": "https://booking.holdmybag.net/elenas-apartments/city-stay-vienna-stephansplatz?from={from}&until={until}&boxes={boxes}",
       "actionPlatform": [
         "https://schema.org/DesktopWebPlatform",
         "https://schema.org/MobileWebPlatform"
       ]
-    }
+    },
+    "from-input": "required name=from",
+    "until-input": "required name=until",
+    "boxes-input": "required name=boxes"
   }
 }
 </script>
@@ -139,7 +142,41 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/site.css?v=36e846c68b"><link rel="alternate" type="text/markdown" href="/en/location/citystay-vienna.md">
-</head>
+  <script id="hmb-stub-referrer">(function (w, d, stubs) {
+  function clean(s) {
+    return typeof s === 'string' && s.length <= 2048 && !/[\u0000-\u001f\u007f]/.test(s);
+  }
+  function okRef(s) {
+    return clean(s) && /^https?:\/\/[a-z0-9\[]/i.test(s);
+  }
+  var loc = w.location;
+  var own = String(loc.origin) + '/';
+  var r = d.referrer;
+  if (typeof r !== 'string' || r.indexOf(own) !== 0) return;
+  var parts = loc.search.replace(/^\?/, '').split('&');
+  var keep = [];
+  var ref = null;
+  var seen = false;
+  for (var j = 0; j < parts.length; j++) {
+    var eq = parts[j].indexOf('=');
+    if ((eq < 0 ? parts[j] : parts[j].slice(0, eq)) !== 'ref') { keep.push(parts[j]); continue; }
+    if (!seen) {
+      try { ref = decodeURIComponent(eq < 0 ? '' : parts[j].slice(eq + 1)); } catch (e) { ref = null; }
+    }
+    seen = true;
+  }
+  if (!seen) return;
+  function norm(p) {
+    return p.replace(/\/index\.html?$/, '/').replace(/\.html?$/, '').replace(/\/+$/, '');
+  }
+  var from = null;
+  try { from = norm(decodeURIComponent(r.slice(own.length - 1).split(/[?#]/)[0])); } catch (e) { /* kein Stub */ }
+  var known = false;
+  for (var i = 0; i < stubs.length; i++) if (from !== null && norm(stubs[i]) === from) known = true;
+  if (known && okRef(ref)) w.hmbPageReferrer = ref;
+  var q = keep.join('&');
+  try { w.history.replaceState(null, '', loc.pathname + (q ? '?' + q : '') + loc.hash); } catch (e) { /* ignorieren */ }
+})(window, document, ["/en/citystay-vienna/"]);</script></head>
 <body><div class="stage-banner" role="alert">STAGE — preview content</div><header class="site-header">
   <div class="site-header-inner">
     <a class="site-brand" href="/en/">
@@ -220,7 +257,7 @@
         <div class="card">          <p><span class="hours-24">✓ 24/7 access</span></p><p class="mute" style="margin:8px 0 0">The lockers are in the basement of Sonnenfelsgasse 7, right next to the laundry room. They&#39;re open to everyone, not only City Stay guests. [Street door: open around the clock / with a code, which is in your booking confirmation.] On the ground floor, open the black metal door next to the drinks machine, take the stairs down, turn left and go straight on to the laundry room. To get back up, take the lift to the ground floor.</p>        </div>
       </section>      <section id="s-price">
         <h2><span class="ic">💶</span> Prices</h2>
-        <div class="card"><p class="price-text-lines" style="margin:0;font-size:var(--fs-sm);line-height:1.55">XS: 4,5 €/Tag<br>S: 5,9 €/Tag<br>M: 7,9 €/Tag<br>L: 9,9 €/Tag</p>          <table class="size-tbl">
+        <div class="card"><p class="price-text-lines" style="margin:0;font-size:var(--fs-sm);line-height:1.55">XS: €4.50 / day<br>S: €5.90 / day<br>M: €7.90 / day<br>L: €9.90 / day</p>          <table class="size-tbl">
             <tr><th>Size</th><th>Dimensions (W×H×D)</th><th>Note</th></tr>            <tr><td>XS</td>
               <td>32 × 43 × 45 cm</td>
               <td>Rucksack, Handtasche</td></tr>            <tr><td>S</td>
@@ -252,16 +289,16 @@
       <div class="card">        <p class="mute" style="margin:0;font-size:var(--fs-sm)">Prices</p>        <p class="price-sizes-cap mute">Prices by size</p>
         <ul class="price-sizes">          <li class="price-size">
             <span class="ps-label">XS</span>
-            <span class="ps-dim"><b class="ps-price">4,5 €/Tag</b></span>
+            <span class="ps-dim"><b class="ps-price">€4.50 / day</b></span>
           </li>          <li class="price-size">
             <span class="ps-label">S</span>
-            <span class="ps-dim"><b class="ps-price">5,9 €/Tag</b></span>
+            <span class="ps-dim"><b class="ps-price">€5.90 / day</b></span>
           </li>          <li class="price-size">
             <span class="ps-label">M</span>
-            <span class="ps-dim"><b class="ps-price">7,9 €/Tag</b></span>
+            <span class="ps-dim"><b class="ps-price">€7.90 / day</b></span>
           </li>          <li class="price-size">
             <span class="ps-label">L</span>
-            <span class="ps-dim"><b class="ps-price">9,9 €/Tag</b></span>
+            <span class="ps-dim"><b class="ps-price">€9.90 / day</b></span>
           </li>        </ul><div class="badges" style="margin:8px 0 14px"><span class="badge badge-online">🔒 Book online</span><span class="badge badge-onsite">📱 Book on-site</span><span class="badge badge-247">🕑 24/7</span></div>        <a class="btn btn-primary btn-block" href="https://booking.holdmybag.net/elenas-apartments/city-stay-vienna-stephansplatz/dates" rel="noopener" target="_blank" style="margin-bottom:8px">Book now</a><a class="btn btn-ghost btn-block" href="#s-route">🧭 View route</a>        <hr style="border:0;border-top:1px solid var(--hmb-border);margin:16px 0">
         <p class="mute" style="font-size:var(--fs-sm);margin:0"><a href="https://www.google.com/maps/dir/?api=1&destination=48.2096323%2C16.3760216" rel="noopener" target="_blank">🧭 Open directions</a></p>      </div>
     </aside>
@@ -308,7 +345,7 @@
       Design: <a href="https://html5up.net" rel="noopener" target="_blank">HTML5 UP</a>
     </small>
   </div>
-  <p class="site-footer-updated">Last updated <time class="site-publish-time" datetime="2026-11-28T19:37:11.960251+01:00">28.11.2026, 19:37 (CET)</time></p>
+  <p class="site-footer-updated">Last updated <time class="site-publish-time" datetime="2026-12-09T19:21:57.868764+01:00">09.12.2026, 19:21 (CET)</time></p>
 </footer><div id="hmb-consent" data-cookie-name="hmb_consent_test" data-cookie-domain="" data-modal="1" hidden>
   <!-- Dialog wird zur Laufzeit von /assets/js/consent.js gerendert (HMB-K6, E-348). -->
 </div>

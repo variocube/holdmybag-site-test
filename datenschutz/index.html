@@ -5,7 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">  <meta name="robots" content="noindex, nofollow">  <title>Datenschutz — holdmybag</title><meta name="description" content="Datenschutzerklärung der Holdmybag GmbH zur Nutzung der Schließfächer über Website, QR-Code und Display.">  <link rel="canonical" href="https://holdmybag.net/datenschutz/">  <link rel="alternate" hreflang="de" href="https://holdmybag.net/datenschutz/">  <link rel="alternate" hreflang="en" href="https://holdmybag.net/en/privacy/">  <link rel="alternate" hreflang="x-default" href="https://holdmybag.net/datenschutz/">  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/css/site.css?v=36e846c68b"></head>
+  <link rel="stylesheet" href="/assets/css/site.css?v=36e846c68b">  <script id="hmb-stub-referrer">(function (w, d, stubs) {
+  function clean(s) {
+    return typeof s === 'string' && s.length <= 2048 && !/[\u0000-\u001f\u007f]/.test(s);
+  }
+  function okRef(s) {
+    return clean(s) && /^https?:\/\/[a-z0-9\[]/i.test(s);
+  }
+  var loc = w.location;
+  var own = String(loc.origin) + '/';
+  var r = d.referrer;
+  if (typeof r !== 'string' || r.indexOf(own) !== 0) return;
+  var parts = loc.search.replace(/^\?/, '').split('&');
+  var keep = [];
+  var ref = null;
+  var seen = false;
+  for (var j = 0; j < parts.length; j++) {
+    var eq = parts[j].indexOf('=');
+    if ((eq < 0 ? parts[j] : parts[j].slice(0, eq)) !== 'ref') { keep.push(parts[j]); continue; }
+    if (!seen) {
+      try { ref = decodeURIComponent(eq < 0 ? '' : parts[j].slice(eq + 1)); } catch (e) { ref = null; }
+    }
+    seen = true;
+  }
+  if (!seen) return;
+  function norm(p) {
+    return p.replace(/\/index\.html?$/, '/').replace(/\.html?$/, '').replace(/\/+$/, '');
+  }
+  var from = null;
+  try { from = norm(decodeURIComponent(r.slice(own.length - 1).split(/[?#]/)[0])); } catch (e) { /* kein Stub */ }
+  var known = false;
+  for (var i = 0; i < stubs.length; i++) if (from !== null && norm(stubs[i]) === from) known = true;
+  if (known && okRef(ref)) w.hmbPageReferrer = ref;
+  var q = keep.join('&');
+  try { w.history.replaceState(null, '', loc.pathname + (q ? '?' + q : '') + loc.hash); } catch (e) { /* ignorieren */ }
+})(window, document, ["/datenschutzerklaerung/"]);</script></head>
 <body><div class="stage-banner" role="alert">STAGE — kein Produktivinhalt</div><header class="site-header">
   <div class="site-header-inner">
     <a class="site-brand" href="/">
@@ -26,7 +60,7 @@
   <p class="lead">
     für die Nutzung der Schließfächer („Locker“) der Holdmybag GmbH über Website, QR-Code und Display vor Ort
   </p>
-  <p>Stand: 30.09.2025</p>
+  <p>Stand: 08.12.2026</p>
 
   <p>
     Der Schutz Ihrer personenbezogenen Daten ist uns ein wichtiges Anliegen. Nachfolgend informieren wir Sie über die
@@ -38,8 +72,8 @@
   <h2>1. Verantwortlicher</h2>
   <p>
     Holdmybag GmbH<br>
-    Finkenhofstraße 29a<br>
-    60322 Frankfurt am Main<br>
+    Rheinstraße 11<br>
+    14513 Teltow<br>
     Amtsgericht Frankfurt am Main · HRB 138942<br>
     E-Mail: <a href="mailto:office@holdmybag.net">office@holdmybag.net</a>
   </p>
@@ -156,8 +190,8 @@
   </p>
   <p>
     Holdmybag GmbH<br>
-    Finkenhofstraße 29a<br>
-    60322 Frankfurt am Main<br>
+    Rheinstraße 11<br>
+    14513 Teltow<br>
     Amtsgericht Frankfurt am Main · HRB 138942<br>
     E-Mail: <a href="mailto:support@holdmybag.net">support@holdmybag.net</a>
   </p>
@@ -202,8 +236,8 @@
 
   <p>
     Holdmybag GmbH<br>
-    Finkenhofstraße 29a<br>
-    60322 Frankfurt am Main
+    Rheinstraße 11<br>
+    14513 Teltow
   </p>
 
   <p>
@@ -252,7 +286,7 @@
       Design: <a href="https://html5up.net" rel="noopener" target="_blank">HTML5 UP</a>
     </small>
   </div>
-  <p class="site-footer-updated">Zuletzt aktualisiert am <time class="site-publish-time" datetime="2026-11-28T19:37:11.960251+01:00">28.11.2026, 19:37 Uhr (MEZ)</time></p>
+  <p class="site-footer-updated">Zuletzt aktualisiert am <time class="site-publish-time" datetime="2026-12-09T19:21:57.868764+01:00">09.12.2026, 19:21 Uhr (MEZ)</time></p>
 </footer><div id="hmb-consent" data-cookie-name="hmb_consent_test" data-cookie-domain="" data-modal="0" hidden>
   <!-- Dialog wird zur Laufzeit von /assets/js/consent.js gerendert (HMB-K6, E-348). -->
 </div>

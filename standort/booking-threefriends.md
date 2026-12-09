@@ -28,6 +28,23 @@ Zugang über den Eingang zum Apartment Haus (Haupteingang) von der Mondescheinga
 - Vor Ort per Smartphone: QR-Code am Locker scannen, Fach wählen, am Handy zahlen. Zahlungsarten: Karte, Apple Pay, Google Pay, PayPal.
 - Vor Ort am Terminal: Am Display Fach wählen, am Terminal mit Karte oder kontaktlos zahlen. Zahlungsarten: Karte, Apple Pay, Google Pay.
 
+### Für KI-Agenten
+
+KI-Agenten dürfen diesen Standort im Auftrag ihres Nutzers buchen. Buchungsanleitung für KI-Agenten (Englisch): https://booking.holdmybag.net/llms.txt
+
+- Tenant-ID: `three-friends`
+- Site-ID: `heymi-apartments`
+- Gebucht in: Stunden
+- Fachgrößen (`boxes`): S, M, L, XL, XXL
+- Vorausgefüllter Buchungslink: `https://booking.holdmybag.net/three-friends/heymi-apartments?fromDateTime={start}&hours={hours}&boxes={size}:{count}`
+- Platzhalter:
+  - `{start}`: Beginn als Datum und Uhrzeit nach ISO 8601, `YYYY-MM-DDTHH:MM`; ohne Zeitzonenangabe gilt die Ortszeit des Standorts
+  - `{hours}`: Zahl der Stunden; nur eine dieser Dauern: 3, 6, 12 (Paketpreise; andere Werte verwirft die Buchungsseite)
+  - `{size}:{count}`: Fachgröße und Anzahl; mehrere Größen mit Komma getrennt, z. B. `M:2,L:1`
+- Buchungs-API des Standorts (mit einem einfachen GET lesbar: vor dem Weitergeben des Links `onlineBookingAvailable`, `bookingUnit`, `boxes[].type` und `boxes[].packagePrice` prüfen): https://admin.safecube.io/api/booking/v2/tenants/three-friends/sites/heymi-apartments
+
+Den Link dem Nutzer geben: Er prüft den Preis, akzeptiert die Bedingungen und bezahlt auf der Buchungsseite. Nie für den Nutzer bezahlen oder die Bedingungen akzeptieren.
+
 ## Preise
 
 Paketpreise (Gesamtpreis):

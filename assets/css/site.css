@@ -261,6 +261,8 @@ textarea.hmb-input { min-height: 150px; resize: vertical; }
 .hero-slider .hero-slide {
   position: absolute; inset: 0;
   display: grid; align-items: center;
+  /* Bild aus --hero-img (erster Slide inline, die übrigen setzt hero.js nach dem Laden, VC-Hub#12). */
+  background-image: linear-gradient(135deg, rgba(105,62,126,.62) 0%, rgba(105,62,126,.32) 55%, rgba(20,12,26,.55) 100%), var(--hero-img, none);
   background-size: cover; background-position: center;
   opacity: 0; visibility: hidden; transition: opacity .8s ease;
 }

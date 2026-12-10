@@ -12,6 +12,18 @@
 		var dots = Array.prototype.slice.call(root.querySelectorAll(".hero-dot"));
 		if (slides.length < 2) return;
 
+		/* VC-Hub#12: Bilder der übrigen Slides erst nach dem Laden der Seite holen
+		   (nicht im Wettbewerb mit dem LCP-Bild), spätestens vor dem Anzeigen. */
+		function loadImg(s) {
+			var url = s.getAttribute("data-hero-img");
+			if (!url) return;
+			s.style.setProperty("--hero-img", "url('" + url + "')");
+			s.removeAttribute("data-hero-img");
+		}
+		function loadAll() { slides.forEach(loadImg); }
+		if (document.readyState === "complete") loadAll();
+		else window.addEventListener("load", loadAll);
+
 		var i = 0;
 		var timer = null;
 		var reduce = window.matchMedia
@@ -19,6 +31,7 @@
 
 		function show(n) {
 			i = (n + slides.length) % slides.length;
+			loadImg(slides[i]);
 			slides.forEach(function (s, k) { s.classList.toggle("is-active", k === i); });
 			dots.forEach(function (d, k) {
 				d.classList.toggle("is-active", k === i);
